@@ -1,0 +1,169 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile and personal preferences",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "theme": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["id", "createdAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "User tasks, timers, alarms, and reminders",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "type": { "type": "string", "enum": ["task", "timer", "alarm", "reminder"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "completed": { "type": "boolean" },
+        "durationSeconds": { "type": "number" },
+        "targetTime": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "userId", "title", "type", "completed", "createdAt"]
+    },
+    "SavedPlace": {
+      "title": "SavedPlace",
+      "description": "Saved Google Maps places and pins",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "formattedAddress": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "category": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "userId", "name", "lat", "lng", "createdAt"]
+    },
+    "KeepNoteItem": {
+      "title": "KeepNoteItem",
+      "description": "Google Keep synchronized notes and checklists",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "text": { "type": "string" },
+        "color": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "title"]
+    },
+    "TestConnection": {
+      "title": "TestConnection",
+      "description": "Connection test doc for Firestore verification",
+      "type": "object",
+      "properties": {
+        "status": { "type": "string" }
+      }
+    },
+    "CommunityRoom": {
+      "title": "CommunityRoom",
+      "description": "Topic chat room metadata",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "icon": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "name"]
+    },
+    "CommunityMessage": {
+      "title": "CommunityMessage",
+      "description": "Real-time message in a public community room",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "roomId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderPhoto": { "type": "string" },
+        "content": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "roomId", "senderId", "senderName", "content", "createdAt"]
+    },
+    "DirectChat": {
+      "title": "DirectChat",
+      "description": "Direct 1-on-1 chat metadata between two users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "participants": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "lastSenderId": { "type": "string" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["id", "updatedAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Individual 1-on-1 direct message",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderPhoto": { "type": "string" },
+        "content": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "chatId", "senderId", "senderName", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/test/{docId}": {
+      "schema": { "$ref": "#/entities/TestConnection" },
+      "description": "Used by frontend to test Firestore connectivity"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Stores user profiles keyed by Firebase Auth UID"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskItem" },
+      "description": "Stores task and timer items for a specific authenticated user"
+    },
+    "/users/{userId}/savedPlaces/{placeId}": {
+      "schema": { "$ref": "#/entities/SavedPlace" },
+      "description": "Stores saved map markers and places for a specific user"
+    },
+    "/users/{userId}/keep_notes/{noteId}": {
+      "schema": { "$ref": "#/entities/KeepNoteItem" },
+      "description": "Stores user synchronized notes"
+    },
+    "/community_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/CommunityRoom" },
+      "description": "Stores public community discussion channels"
+    },
+    "/community_rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/CommunityMessage" },
+      "description": "Real-time messages sent within a community room"
+    },
+    "/direct_chats/{chatId}": {
+      "schema": { "$ref": "#/entities/DirectChat" },
+      "description": "1-on-1 direct conversation records between pairs of users"
+    },
+    "/direct_chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DirectMessage" },
+      "description": "Direct messages sent in 1-on-1 private conversations"
+    }
+  }
+}

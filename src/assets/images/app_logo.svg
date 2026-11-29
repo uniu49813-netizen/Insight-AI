@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <rect width="512" height="512" fill="#000000" rx="64"/>
+  <!-- Outline of the stylized Hook & Question Mark Logo -->
+  <g fill="none" stroke="#ffffff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer Hook Contour -->
+    <path d="M 132 276 L 132 170 C 132 90 200 44 268 44 C 336 44 384 92 384 156 L 312 156 C 272 172 268 208 268 360" />
+    <path d="M 132 276 L 196 220 L 176 170 C 176 116 216 78 268 78 C 320 78 350 112 350 156" />
+    <path d="M 196 220 C 180 180 200 130 244 86 C 244 86 236 220 236 360" />
+  </g>
+  <!-- Main exact vectorized outline path matching user image -->
+  <path d="
+    M 236 364 
+    A 44 44 0 0 0 212 404 
+    A 44 44 0 1 0 300 404 
+    A 44 44 0 0 0 276 364 
+    L 276 212 
+    C 276 180 292 164 324 156 
+    C 356 148 376 156 388 156 
+    C 388 156 368 72 268 48 
+    C 172 24 132 104 132 188 
+    L 132 276 
+    L 196 224 
+    L 172 172 
+    C 172 118 208 76 268 76 
+    C 328 76 352 118 352 156 
+    L 320 156 
+    C 284 168 244 192 244 240 
+    L 244 364 
+    Z
+    M 256 384 
+    A 20 20 0 1 1 256 424 
+    A 20 20 0 1 1 256 384 
+    Z
+  " fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

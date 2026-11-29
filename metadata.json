@@ -1,0 +1,6 @@
+{
+  "name": "Insight AI",
+  "description": "Insight AI is an intelligent conversational assistant with Gemini image recognition, productivity features, research, task tracking, and data synchronization.",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

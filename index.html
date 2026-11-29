@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" class="dark" style="background-color: #09090b; margin: 0; color-scheme: dark;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Suppress harmless Vite HMR WebSocket errors in iframe development preview
+      window.addEventListener('error', function(e) {
+        if (
+          e?.message?.includes('WebSocket') ||
+          e?.filename?.includes('@vite/client') ||
+          e?.error?.stack?.includes('@vite/client') ||
+          e?.error?.stack?.includes('createWebSocketModuleRunnerTransport')
+        ) {
+          e.preventDefault();
+          e.stopPropagation();
+          return true;
+        }
+      }, true);
+      window.addEventListener('unhandledrejection', function(e) {
+        var reason = String(e?.reason?.message || e?.reason || '');
+        if (
+          reason.includes('WebSocket') ||
+          reason.includes('@vite/client') ||
+          e?.reason?.stack?.includes('@vite/client') ||
+          e?.reason?.stack?.includes('createWebSocketModuleRunnerTransport')
+        ) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+    </script>
+    <title>Insight AI - Intelligent AI Assistant</title>
+    <meta name="description" content="Insight AI is an intelligent conversational assistant with Gemini image recognition, productivity features, research, task tracking, and data synchronization." />
+    <meta property="og:title" content="Insight AI - Intelligent AI Assistant" />
+    <meta property="og:description" content="Insight AI is an intelligent conversational assistant with Gemini image recognition, productivity features, research, task tracking, and data synchronization." />
+    <link rel="icon" type="image/jpeg" href="/logo.jpg" />
+    <link rel="apple-touch-icon" href="/logo.jpg" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/anthropic-fonts@1.1.0/cdn/v1/fonts/AnthropicSans@400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/anthropic-fonts@1.1.0/cdn/v1/fonts/AnthropicSans@500.woff2" as="font" type="font/woff2" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-zinc-950 text-zinc-100 antialiased font-sans" style="background-color: #09090b; margin: 0; color: #f4f4f5;">
+    <div id="root"></div>
+    <noscript>
+      <div style="padding: 20px; font-family: sans-serif; color: #f4f4f5; background: #09090b;">
+        <h1>Insight AI - Intelligent AI Assistant</h1>
+        <p>Insight AI is an intelligent conversational AI companion and workspace designed to assist with complex problem-solving, real-time research, productivity tasks, and database synchronization.</p>
+        <p><a href="/privacy" style="color: #38bdf8;">Privacy Policy</a> &bull; <a href="/terms" style="color: #38bdf8;">Terms of Service</a></p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

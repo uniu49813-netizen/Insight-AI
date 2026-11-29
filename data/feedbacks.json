@@ -1,0 +1,15 @@
+[
+  {
+    "id": "9a637a2a-32c1-4645-a68d-ef71c93e42c2",
+    "rating": 5,
+    "stars": "★★★★★",
+    "category": "Bug / Issue",
+    "message": "Verifying persistent feedback logging",
+    "userEmail": "uniu49813@gmail.com",
+    "timestamp": "2026-11-01T09:37:16.151Z",
+    "metadata": {
+      "screenMode": "desktop",
+      "selectedModel": "gemini-3.8-flash"
+    }
+  }
+]
